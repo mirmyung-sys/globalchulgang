@@ -195,6 +195,17 @@ img{display:block;max-width:100%}
 .side p{font-size:15px;color:var(--sub)}
 .side .tel{display:block;font-size:30px;font-weight:800;color:var(--wine);letter-spacing:-.02em;margin:10px 0 4px}
 .side .kk{display:inline-flex;margin-top:8px;height:46px;align-items:center;padding:0 18px;border-radius:12px;background:#FEE500;color:#3A1D1D;font-weight:800}
+.qt{display:grid;gap:22px;margin-top:24px}
+.qbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;box-shadow:0 30px 60px -40px rgba(60,30,40,.4)}
+.qbox label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.qbox select,.qbox input{height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px;background:var(--bg)}
+.qres{background:var(--soft);border-radius:16px;padding:20px}
+.qres small{display:block;color:var(--sub);font-size:12.5px;margin-top:8px;line-height:1.5}
+.qres .t{font-size:13px;color:var(--sub);font-weight:700}
+.qres .big{font-size:34px;font-weight:800;color:var(--wine);letter-spacing:-.03em;line-height:1.15}
+.qres .per{font-size:17px;font-weight:700;margin-top:4px}
+.qres .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(min-width:900px){.qt{grid-template-columns:1fr 1fr;align-items:start;gap:40px}}
 /* 푸터 */
 .ft{background:#F3ECE6;padding:28px 0 100px;font-size:12.5px;color:#7d7175;line-height:1.7}
 .ft b{color:var(--ink)}
@@ -229,7 +240,7 @@ img{display:block;max-width:100%}
 
 <header class="hd"><div class="w">
  <a class="brand" href="#top"><span><b class="gl"><i>G</i><i>l</i><i>o</i><i>b</i><i>a</i><i>l</i><em>기업출강</em></b><small>운영 산본글로벌어학원</small></span></a>
- <nav class="nav"><a href="#course">과정</a><a href="#report">리포트</a><a href="#how">진행</a><a href="#fund">정부지원</a><a href="#teacher">강사</a><a href="#faq">자주 묻는 질문</a></nav>
+ <nav class="nav"><a href="#course">과정</a><a href="#report">리포트</a><a href="#how">진행</a><a href="#quote">견적</a><a href="#fund">정부지원</a><a href="#teacher">강사</a><a href="#faq">자주 묻는 질문</a></nav>
  <a class="hd-cta" href="#apply">상담 신청</a>
 </div></header>
 
@@ -240,8 +251,8 @@ img{display:block;max-width:100%}
   <span class="eyebrow"><i></i>군포 · 안양 · 안산 · 과천 · 인천 남동공단</span>
   <h1>직원 외국어 교육,<br><em>강사가 회사로</em> 갑니다</h1>
   <p class="lead">영어·일본어·중국어 강사가 회사 회의실로 출강합니다. 직원은 이동 없이 배우고, 담당자님은 매달 출석·진도 리포트만 받으시면 됩니다.</p>
-  <div class="cta-row"><a class="btn p" href="#apply">무료 상담 신청</a><a class="btn s" href="tel:0314666969">031-466-6969</a></div>
-  <p class="hero-note"><a href="#fund" style="display:inline-block;margin-bottom:8px;padding:6px 12px;border-radius:999px;background:#FBF1EE;color:var(--wine);font-weight:800">정부 훈련비 지원 과정 가능 · 외국어 산정액의 50% ›</a><br>5명부터 · 8주 16회 과정 · 금액은 상담 뒤 견적서로</p>
+  <div class="cta-row"><a class="btn p" href="#apply">무료 상담 신청</a><a class="btn s" href="#quote">내 회사 견적 계산</a></div>
+  <p class="hero-note"><a href="#fund" style="display:inline-block;margin-bottom:8px;padding:6px 12px;border-radius:999px;background:#FBF1EE;color:var(--wine);font-weight:800">정부 훈련비 지원 과정 가능 · 외국어 산정액의 50% ›</a><br>5명부터 · 8주 16회 과정 · 금액은 아래 견적 계산기로 바로</p>
  </div>
  <div class="hero-media">
   <div class="ph"><img src="hero_meeting.jpg" alt="회사 회의실에서 진행되는 외국어 출강 수업" loading="eager"></div>
@@ -384,6 +395,26 @@ img{display:block;max-width:100%}
  </div>
 </div></section>
 
+<section class="sec" id="quote"><div class="w">
+<div class="kicker">QUOTE</div>
+<h2>전화 전에, 우리 회사 견적부터<br>직접 뽑아 보세요</h2>
+<p class="desc">8주 16회(회당 60분) 기준 금액입니다. 인원이 늘어도 총액은 같고, 1인당 금액만 내려갑니다. 최소 5명부터 출강합니다.</p>
+<div class="qt">
+<div class="qbox">
+<label>강사 유형<select id="q_t"><option value="80000">한국인 강사 (회당 80,000원)</option><option value="90000">원어민 강사 (회당 90,000원)</option></select></label>
+<label>수강 인원 (5명 이상)<input id="q_n" type="number" min="5" max="100" value="8" inputmode="numeric"></label>
+<label>회사 위치<select id="q_a"><option value="0">군포·안양·안산·과천·인천 남동공단</option><option value="10000">그 밖의 지역 (회당 +10,000원)</option></select></label>
+</div>
+<div class="qres" aria-live="polite">
+<div class="t">8주 16회 총 교육비 (면세 · 계산서 발행)</div>
+<div class="big" id="q_tot">—</div>
+<div class="per" id="q_per">—</div>
+<div class="btns"><a class="btn p" id="q_go" href="#apply" style="height:46px;font-size:15px">이 견적으로 상담 신청</a><a class="btn s" href="guide.pdf" target="_blank" rel="noopener" style="height:46px;font-size:15px" id="q_pdf">안내서 PDF 받기</a></div>
+<small>최종 금액은 상담 뒤 견적서로 확정합니다. 업무 맞춤 과정은 회사가 과정인정을 받으면 사업주훈련 지원을 받을 수 있습니다(외국어 산정액의 50%, 심사로 결정).</small>
+</div>
+</div>
+</div></section>
+
 <!-- 9. 신청 -->
 <section class="sec form-sec" id="apply"><div class="w">
  <div class="fbox">
@@ -401,7 +432,7 @@ img{display:block;max-width:100%}
    <label>희망 언어<select name="언어"><option>영어</option><option>일본어</option><option>중국어</option><option>아직 모름</option></select></label>
    <label>예상 인원<select name="인원"><option>5–9명</option><option>10–19명</option><option>20명 이상</option><option>1–4명</option><option>아직 모름</option></select></label>
    <label>회사 위치<select name="위치"><option>군포·금정</option><option>안양·평촌</option><option>안산 반월·시화</option><option>과천</option><option>인천 남동공단</option><option>그 밖의 지역</option></select></label>
-   <label class="ag"><input type="checkbox" name="동의" required>상담 연락을 위해 회사명·성함·연락처를 받는 데 동의합니다 (상담 후 파기) <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--wine);text-decoration:underline">개인정보처리방침</a></label>
+   <label class="ag"><input type="checkbox" name="동의" required>상담 연락을 위해 회사명·성함·연락처를 받는 데 동의합니다 (접수일로부터 1년 보관 후 파기) <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--wine);text-decoration:underline">개인정보처리방침</a></label>
    <p class="err" id="ferr">회사명·성함·연락처와 동의를 확인해 주세요.</p>
    <button type="submit">상담 신청 보내기</button>
    <div class="fmsg" id="fmsg">메일 앱이 열리면 <b>보내기</b>를 눌러야 접수됩니다. 안 열리면 <a href="tel:0314666969"><b>031-466-6969</b></a>로 전화 주시거나 카카오톡으로 보내 주세요.</div>
@@ -441,7 +472,12 @@ document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function
 var TC=[['제롤린','영어 원어민','eng_11','또렷한 발음과 실무 표현, 비즈니스 회화'],['코디 Cody','영어 원어민','t_cody','TEFL · 블리자드 엔터테인먼트 매니저 대상 회화 레슨(2017~)'],['케이티','영어','eng_9','실무 이메일·미팅 영어를 패턴으로'],['송윤정','영어','eng_13','토익 990 만점 · 대학 5곳·기업 8곳 출강'],['엘리 킴','영어','elly','쎈토익 창시자 · 진도와 약점을 끝까지'],['나카무라 모모코','일본어 원어민','jpn_8','일본인이 실제 쓰는 표현, 회화하며 JLPT까지'],['타나이 치토세','일본어 원어민','t_tanai','원어민 일본어 회화'],['하홍금','중국어 원어민','chn_1','성조부터 탄탄하게, 발음 교정과 실전 표현']];
 document.getElementById('tgrid').innerHTML=TC.map(function(c){return '<div class="tc"><div class="im"><img src="'+src(c[2])+'" alt="'+c[0]+' 강사"></div><div class="tx"><b>'+c[0]+'</b><em>'+c[1]+'</em><p>'+c[3]+'</p></div></div>'}).join('');
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.addEventListener('click',function(){try{gtag('event','click_phone')}catch(x){}})});document.getElementById('kakao').addEventListener('click',function(){try{gtag('event','click_kakao')}catch(x){}});
-document.getElementById('frm').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this);var ok=f.get('회사명')&&f.get('담당자')&&f.get('연락처')&&f.get('동의');document.getElementById('ferr').style.display=ok?'none':'block';if(!ok)return;var t=['회사명: '+f.get('회사명'),'담당자: '+f.get('담당자'),'연락처: '+f.get('연락처'),'희망 언어: '+f.get('언어'),'예상 인원: '+f.get('인원'),'회사 위치: '+f.get('위치')];try{gtag('event','generate_lead',{form:'b2b'})}catch(x){}location.href='mailto:sanbonglobal@naver.com?subject='+encodeURIComponent('[기업출강 상담] '+f.get('회사명'))+'&body='+encodeURIComponent(t.join('\n'));document.getElementById('fmsg').style.display='block';});
+function won(v){return v.toLocaleString('ko-KR')+'원'}
+function calc(){var r=+document.getElementById('q_t').value+ +document.getElementById('q_a').value,n=Math.max(5,parseInt(document.getElementById('q_n').value)||5),tot=r*16;window.__q={tot:tot,n:n,per:Math.ceil(tot/n),t:document.getElementById('q_t').selectedOptions[0].text,a:document.getElementById('q_a').selectedOptions[0].text};document.getElementById('q_tot').textContent=won(tot);document.getElementById('q_per').textContent=n+'명 기준 1인당 '+won(window.__q.per)}
+['q_t','q_n','q_a'].forEach(function(i){document.getElementById(i).addEventListener('input',calc)});calc();
+document.getElementById('q_go').addEventListener('click',function(){try{gtag('event','quote_calc',{value:window.__q.tot})}catch(x){}});
+document.getElementById('q_pdf').addEventListener('click',function(){try{gtag('event','guide_download')}catch(x){}});
+document.getElementById('frm').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this);var ok=f.get('회사명')&&f.get('담당자')&&f.get('연락처')&&f.get('동의');document.getElementById('ferr').style.display=ok?'none':'block';if(!ok)return;var t=['회사명: '+f.get('회사명'),'담당자: '+f.get('담당자'),'연락처: '+f.get('연락처'),'희망 언어: '+f.get('언어'),'예상 인원: '+f.get('인원'),'회사 위치: '+f.get('위치')];if(window.__q){t.push('견적 계산: '+window.__q.t+' / '+window.__q.n+'명 / '+window.__q.a+' / 총 '+window.__q.tot.toLocaleString('ko-KR')+'원 (8주 16회)')}try{gtag('event','generate_lead',{form:'b2b'})}catch(x){}location.href='mailto:sanbonglobal@naver.com?subject='+encodeURIComponent('[기업출강 상담] '+f.get('회사명'))+'&body='+encodeURIComponent(t.join('\n'));document.getElementById('fmsg').style.display='block';});
 </script>
 </body>
 </html>
